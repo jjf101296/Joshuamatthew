@@ -15,36 +15,35 @@ export default function BirthdayInvitation() {
     isPastEvent: false,
   })
 
-  // Event date - updated to 6:30 PM
-  const eventDate = new Date("June 26, 2025 18:30:00").getTime()
+  // Birth date - June 26, 2024
+  const birthDate = new Date("June 26, 2024 00:00:00").getTime()
 
   useEffect(() => {
     const timer = setInterval(() => {
       const now = new Date().getTime()
-      const distance = eventDate - now
+      const timeSinceBirth = now - birthDate
 
-      if (distance < 0) {
-        clearInterval(timer)
+      if (timeSinceBirth < 0) {
         setTimeLeft({
           days: 0,
           hours: 0,
           minutes: 0,
           seconds: 0,
-          isPastEvent: true,
+          isPastEvent: false,
         })
       } else {
         setTimeLeft({
-          days: Math.floor(distance / (1000 * 60 * 60 * 24)),
-          hours: Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-          minutes: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
-          seconds: Math.floor((distance % (1000 * 60)) / 1000),
+          days: Math.floor(timeSinceBirth / (1000 * 60 * 60 * 24)),
+          hours: Math.floor((timeSinceBirth % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
+          minutes: Math.floor((timeSinceBirth % (1000 * 60 * 60)) / (1000 * 60)),
+          seconds: Math.floor((timeSinceBirth % (1000 * 60)) / 1000),
           isPastEvent: false,
         })
       }
     }, 1000)
 
     return () => clearInterval(timer)
-  }, [eventDate])
+  }, [birthDate])
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-purple-600 via-pink-500 to-orange-400 overflow-hidden relative">
@@ -211,61 +210,117 @@ export default function BirthdayInvitation() {
             </div>
           </div>
 
-          {/* Countdown Timer */}
+          {/* Time Since Birth Counter */}
           <div className="animate-in slide-in-from-bottom duration-700 delay-500">
             <div className="text-center mb-6">
               <h3 className="text-xl sm:text-2xl font-bold text-white flex items-center justify-center gap-2 drop-shadow-md">
                 <Clock className="text-yellow-300" />
-                Counting Down To The Magical Celebration
+                Time Since Joshua's Arrival
               </h3>
             </div>
 
-            {timeLeft.isPastEvent ? (
-              <div className="text-center p-6 bg-white/20 backdrop-blur-md rounded-2xl shadow-xl border border-white/30">
-                <h3 className="text-3xl font-bold text-white">Today is the day!</h3>
-                <p className="text-xl text-white/90 mt-2">We can&apos;t wait to celebrate with you!</p>
-              </div>
-            ) : (
-              <div className="relative">
-                <div className="absolute inset-0 bg-gradient-to-r from-purple-600/40 via-pink-500/40 to-yellow-500/40 rounded-xl blur-md transform -rotate-1"></div>
-                <div className="absolute inset-0 bg-gradient-to-r from-yellow-500/30 via-pink-500/30 to-purple-600/30 rounded-xl blur-md transform rotate-1"></div>
+            <div className="relative">
+              <div className="absolute inset-0 bg-gradient-to-r from-purple-600/40 via-pink-500/40 to-yellow-500/40 rounded-xl blur-md transform -rotate-1"></div>
+              <div className="absolute inset-0 bg-gradient-to-r from-yellow-500/30 via-pink-500/30 to-purple-600/30 rounded-xl blur-md transform rotate-1"></div>
 
-                <div className="relative bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/30 shadow-xl overflow-hidden">
-                  <div className="flex justify-center items-center space-x-1 sm:space-x-3 text-center">
-                    {[
-                      { label: "D", value: timeLeft.days },
-                      { label: "H", value: timeLeft.hours },
-                      { label: "M", value: timeLeft.minutes },
-                      { label: "S", value: timeLeft.seconds },
-                    ].map((item, index) => (
-                      <div key={item.label} className="flex items-center">
-                        <div className="flex flex-col items-center">
-                          <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-white drop-shadow-md">
-                            {String(item.value).padStart(2, "0")}
-                          </div>
-                          <div className="text-white/90 font-medium text-xs sm:text-sm">{item.label}</div>
+              <div className="relative bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/30 shadow-xl overflow-hidden">
+                <div className="flex justify-center items-center space-x-1 sm:space-x-3 text-center">
+                  {[
+                    { label: "D", value: timeLeft.days },
+                    { label: "H", value: timeLeft.hours },
+                    { label: "M", value: timeLeft.minutes },
+                    { label: "S", value: timeLeft.seconds },
+                  ].map((item, index) => (
+                    <div key={item.label} className="flex items-center">
+                      <div className="flex flex-col items-center">
+                        <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-white drop-shadow-md">
+                          {String(item.value).padStart(2, "0")}
                         </div>
-                        {index < 3 && (
-                          <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-yellow-300 mx-1 sm:mx-2">
-                            :
-                          </div>
-                        )}
+                        <div className="text-white/90 font-medium text-xs sm:text-sm">{item.label}</div>
                       </div>
-                    ))}
-                  </div>
+                      {index < 3 && (
+                        <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-yellow-300 mx-1 sm:mx-2">:</div>
+                      )}
+                    </div>
+                  ))}
+                </div>
 
-                  <div className="w-full h-1 bg-white/20 mt-3 rounded-full overflow-hidden">
-                    <div
-                      className="h-full bg-gradient-to-r from-yellow-400 via-pink-500 to-purple-500 rounded-full"
-                      style={{
-                        width: `${100 - (timeLeft.seconds / 60) * 100}%`,
-                        transition: "width 1s linear",
-                      }}
-                    ></div>
-                  </div>
+                <div className="w-full h-1 bg-white/20 mt-3 rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-gradient-to-r from-yellow-400 via-pink-500 to-purple-500 rounded-full"
+                    style={{
+                      width: `${100 - (timeLeft.seconds / 60) * 100}%`,
+                      transition: "width 1s linear",
+                    }}
+                  ></div>
                 </div>
               </div>
-            )}
+            </div>
+          </div>
+
+          {/* Photo Gallery */}
+          <div className="animate-in slide-in-from-bottom duration-700 delay-700">
+            <div className="text-center mb-6">
+              <h3 className="text-xl sm:text-2xl font-bold text-white drop-shadow-md">
+                Joshua's Journey Through His First Year
+              </h3>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+              <Card className="bg-white/20 backdrop-blur-md border-white/30 overflow-hidden relative group hover:scale-105 transition-transform duration-300">
+                <div className="absolute inset-0 bg-gradient-to-br from-purple-500/20 to-cyan-500/20 group-hover:opacity-80 transition-opacity"></div>
+                <CardContent className="p-0 relative z-10">
+                  <div className="aspect-[3/4] relative overflow-hidden">
+                    <Image
+                      src="/images/first-year-collage.jpg"
+                      alt="Joshua's First Year Monthly Photos"
+                      fill
+                      className="object-cover object-center"
+                    />
+                  </div>
+                  <div className="p-4">
+                    <h4 className="text-lg font-bold text-white text-center drop-shadow-md">My First Year</h4>
+                    <p className="text-white/90 text-center text-sm mt-1">Month by month memories</p>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white/20 backdrop-blur-md border-white/30 overflow-hidden relative group hover:scale-105 transition-transform duration-300">
+                <div className="absolute inset-0 bg-gradient-to-br from-pink-500/20 to-yellow-500/20 group-hover:opacity-80 transition-opacity"></div>
+                <CardContent className="p-0 relative z-10">
+                  <div className="aspect-[3/4] relative overflow-hidden">
+                    <Image
+                      src="/images/birthday-milestones.jpg"
+                      alt="Joshua's Birthday Milestones and Achievements"
+                      fill
+                      className="object-cover object-center"
+                    />
+                  </div>
+                  <div className="p-4">
+                    <h4 className="text-lg font-bold text-white text-center drop-shadow-md">My Milestones</h4>
+                    <p className="text-white/90 text-center text-sm mt-1">All about me at 1 year</p>
+                  </div>
+                </CardContent>
+              </Card>
+
+              <Card className="bg-white/20 backdrop-blur-md border-white/30 overflow-hidden relative group hover:scale-105 transition-transform duration-300">
+                <div className="absolute inset-0 bg-gradient-to-br from-yellow-500/20 to-purple-500/20 group-hover:opacity-80 transition-opacity"></div>
+                <CardContent className="p-0 relative z-10">
+                  <div className="aspect-[3/4] relative overflow-hidden">
+                    <Image
+                      src="/images/family-collage.jpg"
+                      alt="Joshua with Family - Precious Moments"
+                      fill
+                      className="object-contain object-center bg-white/10"
+                    />
+                  </div>
+                  <div className="p-4">
+                    <h4 className="text-lg font-bold text-white text-center drop-shadow-md">Family Love</h4>
+                    <p className="text-white/90 text-center text-sm mt-1">Precious moments together</p>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
           </div>
 
           {/* Event Details */}
